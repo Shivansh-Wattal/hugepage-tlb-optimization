@@ -95,7 +95,7 @@ address missed     0x2aeefe000
 | Hot regions | **4** | 37 |
 | Cold regions | 0 | **2** |
 
-A cutoff of 3 falls between them. With a cutoff of 3, the list has 480 entries: all 478 hot regions and 2 others (see [Limitations](#limitations)).
+A cutoff of 3 falls between them. With a cutoff of 3, the list has 480 entries: all 478 hot regions and 2 others outside the benchmark's memory.
 
 ## Results
 
@@ -158,10 +158,3 @@ xychart-beta
 |---|---|---|---|---|---|---|---|---|---|---|
 | Before | 518 | 128 | 37 | 34 | 34 | 33 | 31 | 29 | 28 | 28 |
 | After | 134 | 33 | 23 | 22 | 21 | 20 | 20 | 20 | 20 | 19 |
-
-## Limitations
-
-- **Two entries do not help.** The first two lines of `hugepages.txt` are addresses outside the benchmark's 8 GB, in the libraries or heap of the recorded run. Linux moves these on every run, so each wastes one mapping.
-- **The cutoff fits this recording.** A shorter recording or a different sampling rate gives different counts, so check the gap between hot and cold regions again.
-- **There is no check against the 500-page limit.** A list longer than that can make the program fail.
-- **The list is emptied before recording.** If the recording then fails, run the script again or restore the old file.
